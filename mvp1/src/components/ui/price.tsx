@@ -1,0 +1,34 @@
+import { cn, faNumber, faPercent } from "@/lib/utils";
+
+export interface PriceProps {
+  amount: number;
+  original?: number;
+  unit?: string;
+  size?: "sm" | "md" | "lg";
+  className?: string;
+}
+
+const sizes = { sm: "text-base", md: "text-xl", lg: "text-3xl" };
+
+/** قیمت با جداکننده‌ی هزارگان، واحد تومان و درصد تخفیف. */
+export function Price({ amount, original, unit = "تومان", size = "md", className }: PriceProps) {
+  const off = original && original > amount ? Math.round((1 - amount / original) * 100) : 0;
+  return (
+    <div className={cn("inline-flex flex-col", className)}>
+      <span className="flex items-baseline gap-1.5">
+        <span className={cn("font-bold tabular-nums", sizes[size])}>{faNumber(amount)}</span>
+        <span className="text-xs text-muted-foreground">{unit}</span>
+      </span>
+      {off > 0 && (
+        <span className="mt-0.5 flex items-center gap-2 text-xs">
+          <span className="text-muted-foreground line-through tabular-nums">
+            {faNumber(original!)}
+          </span>
+          <span className="rounded-full bg-brand px-1.5 py-px text-[11px] font-semibold text-brand-foreground">
+            {faPercent(off)} تخفیف
+          </span>
+        </span>
+      )}
+    </div>
+  );
+}
